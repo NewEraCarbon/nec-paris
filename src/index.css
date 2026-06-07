@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Bitcount+Single:wght@100..900&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Heming';
+  /* Enlève le ../public, garde juste le / au début */
+  src: url('/fonts/Heming Variable.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  /* On définit des noms de classes utilisables partout */
+  --font-michroma: "Michroma", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-azeret: "Azeret Mono", monospace;
+  --font-bitcount : "Bitcount Single", sans-serif;
+  --font-geist: "Geist Sans", sans-serif;
+  --font-geist-mono: "Geist Mono", monospace;
+  --font-heming: "Heming", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+
+}
+
+
+:root {
+  --text: #6b6375;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+
+@keyframes necGridRTL {
+  0%   { transform: translateX(4%); }
+  100% { transform: translateX(-4%); }
+}
+
+@keyframes necLogoSparkle {
+  0%   { opacity: 0.07; }
+  15%  { opacity: 0.55; }
+  38%  { opacity: 0.07; }
+  100% { opacity: 0.07; }
+}
+
+.nec-monogram-grid {
+  position: absolute;
+  top: -30%;
+  left: -15%;
+  width: 160%;
+  height: 165%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 28px 52px;
+  animation: necGridRTL 55s ease-in-out infinite alternate;
+}
+
+.nec-monogram-logo {
+  width: 110px;
+  height: auto;
+  flex-shrink: 0;
+  animation: necLogoSparkle 7s ease-in-out infinite;
+}
+
+@keyframes overlayFlash {
+  0%   { opacity: 0; }
+  18%  { opacity: 0.65; }
+  70%  { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@keyframes wheelScale {
+  0%   { transform: scale(0); opacity: 0; }
+  35%  { transform: scale(2.4); opacity: 1; }
+  62%  { transform: scale(2.4); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(400deg); }
+}
+
+@keyframes speedRing {
+  0%   { transform: scale(0.6) rotate(0deg); opacity: 0; }
+  25%  { opacity: 0.4; }
+  70%  { opacity: 0.2; }
+  100% { transform: scale(2.2) rotate(-60deg); opacity: 0; }
+}
+
+@keyframes iconPop {
+  0%   { transform: scale(1) rotate(0deg); }
+  30%  { transform: scale(1.6) rotate(-20deg); }
+  65%  { transform: scale(0.85) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/*
+  Z-INDEX HIERARCHY
+  9990  SocialWidget (fixed, bas droite)
+  9993  CartDrawer overlay
+  9994  CartDrawer drawer
+  9999  Nav (fixed, top)
+  10000 Mobile menu backdrop
+  10010 Mobile menu overlay click zone
+  10020 Mobile menu panel
+  99998 CookieBanner
+  99999 PageTransition
+*/
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.app-shell {
+  background-color: #111213 !important;
+}
+
+.page-shell {
+  background: transparent;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}

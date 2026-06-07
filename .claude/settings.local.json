@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "mcp__b8984bec-067c-4d24-8727-6b0ef6430daf__get-shop-info",
+      "Bash(gh auth *)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)"
+    ]
+  }
+}
